@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Silver Scanner AI</title>
+<style>
+body{background:#0b1830;color:white;font-family:Arial;padding:20px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid #333}
+.score{background:#2ecc71;padding:4px 8px;border-radius:6px}
+</style>
+</head>
+<body>
+<h1>Silver Profit Scanner (AI LIVE)</h1>
+<table>
+<thead>
+<tr><th>Titel</th><th>Profit</th><th>Score</th><th>Link</th></tr>
+</thead>
+<tbody id="data"></tbody>
+</table>
+
+<script>
+async function load(){
+ let r=await fetch("/api/deals");
+ let d=await r.json();
+ let html="";
+ if(d.length===0){
+   html="<tr><td colspan=4>Ingen fund lige nu</td></tr>";
+ }
+ d.forEach(x=>{
+  html+=`<tr>
+    <td>${x[0]}</td>
+    <td>${x[1]} kr</td>
+    <td><span class="score">${x[2]}</span></td>
+    <td><a href="${x[3]}" target="_blank">Se annonce</a></td>
+  </tr>`;
+ });
+ document.getElementById("data").innerHTML=html;
+}
+load();
+setInterval(load,60000);
+</script>
+</body>
+</html>
