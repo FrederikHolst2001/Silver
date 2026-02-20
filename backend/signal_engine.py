@@ -1,6 +1,6 @@
 
-from silver_price import get_silver_price
-from weight_ai import guess_weight
+from backend.silver_price import get_silver_price
+from backend.weight_ai import guess_weight
 
 def calculate_profit(deal):
 
