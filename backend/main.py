@@ -2,9 +2,9 @@
 import time,threading
 from flask import Flask,jsonify,send_from_directory
 
-from db import init_db,save_deal,get_deals
-from scraper_dba import scrape_dba
-from signal_engine import calculate_profit,profit_score
+from backend.db import init_db, save_deal, get_deals
+from backend.scraper_dba import scrape_dba
+from backend.signal_engine import calculate_profit, profit_score
 
 app=Flask(__name__,static_folder="../frontend")
 
